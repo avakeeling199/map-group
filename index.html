@@ -3,238 +3,246 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Modelling and Analytics for Policy group, University of Oxford</title>
-<meta name="description" content="The Modelling and Analytics for Policy (MAP) group at the Pandemic Sciences Institute, University of Oxford.">
+<title>MAP group, Modelling and Analytics for Policy, University of Oxford</title>
+<meta name="description" content="Modelling and Analytics for Policy (MAP) group, Pandemic Sciences Institute, University of Oxford.">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/dreampulse/computer-modern-web-font@master/fonts.css">
 <style>
   :root{
-    --paper:#fffafb;
-    --grid:#f8dfe7;
-    --grid-major:#f1c4d3;
-    --pink:#d93a72;
-    --ink:#3a1027;
-    --soft:#7d5a6b;
-    --rec:#b9a3ae;
+    --blush:#fdf2f5; --petal:#f9dbe4; --rose:#e88aa7; --berry:#c2416c;
+    --plum:#4a1f3a; --ink:#2b1a24; --muted:#7a5d6c; --line:#f0c9d6; --white:#fffafc;
     --serif:"Computer Modern Serif","Latin Modern Roman","CMU Serif",Georgia,serif;
     --sans:"Computer Modern Sans","Latin Modern Sans","CMU Sans Serif",system-ui,sans-serif;
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth}
-  body{
-    font-family:var(--serif);font-size:19px;line-height:1.6;color:var(--ink);
-    background:var(--paper);-webkit-font-smoothing:antialiased;
-  }
-  a{color:var(--pink);text-underline-offset:3px;text-decoration-thickness:1px}
-  a:hover{text-decoration-thickness:2px}
-  :focus-visible{outline:2px solid var(--pink);outline-offset:3px}
+  body{font-family:var(--serif);font-size:18px;color:var(--ink);background:var(--white);line-height:1.65;-webkit-font-smoothing:antialiased}
+  a{color:var(--berry);text-underline-offset:3px}
+  :focus-visible{outline:2px solid var(--berry);outline-offset:3px}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 28px}
 
-  .page{max-width:1040px;margin:0 auto;padding:0 32px}
-  .measure{max-width:38em}
+  /* nav */
+  nav{position:sticky;top:0;z-index:50;background:rgba(255,250,252,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .logo{font-weight:700;font-size:1.2rem;color:var(--plum);text-decoration:none}
+  nav ul{display:flex;gap:26px;list-style:none}
+  nav ul a{font-family:var(--sans);color:var(--muted);text-decoration:none;font-size:.92rem}
+  nav ul a:hover{color:var(--berry)}
+  .burger{display:none;background:none;border:0;font-size:1.5rem;color:var(--plum);cursor:pointer}
 
-  /* top bar */
-  header.top{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:12px 32px;padding:28px 0 22px}
-  .name{font-size:1.05rem;color:var(--ink);text-decoration:none;font-weight:700}
-  header.top nav{display:flex;flex-wrap:wrap;gap:6px 24px;font-family:var(--sans);font-size:.88rem}
-  header.top nav a{color:var(--soft);text-decoration:none}
-  header.top nav a:hover{color:var(--pink)}
-
-  /* hero: graph paper */
-  .sheet{
-    background-color:#fff;
-    background-image:
-      linear-gradient(var(--grid-major) 1px,transparent 1px),
-      linear-gradient(90deg,var(--grid-major) 1px,transparent 1px),
-      linear-gradient(var(--grid) 1px,transparent 1px),
-      linear-gradient(90deg,var(--grid) 1px,transparent 1px);
-    background-size:100px 100px,100px 100px,20px 20px,20px 20px;
-    background-position:-1px -1px;
-    border:1px solid var(--grid-major);
-  }
-  .hero{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:4px}
-  .hero-text{padding:56px 44px 48px}
-  h1{font-weight:400;font-size:clamp(2.4rem,4.6vw,3.5rem);line-height:1.08;letter-spacing:-.01em;margin-bottom:24px}
-  .hero-text p{font-size:1.08rem;color:var(--ink);max-width:26em}
-  .hero-fig{border-left:1px solid var(--grid-major);display:flex;flex-direction:column}
-  #abm{width:100%;flex:1;min-height:260px;display:block}
-  #curve{width:100%;height:120px;display:block;border-top:1px dashed var(--grid-major)}
-  figcaption{font-size:.84rem;color:var(--soft);padding:12px 0 0;line-height:1.5}
-  figcaption b{color:var(--ink);font-weight:700}
-  .key{display:inline-block;width:.6em;height:.6em;border-radius:50%;margin:0 .25em 0 .1em;vertical-align:.05em}
+  /* hero */
+  .hero{position:relative;overflow:hidden;background:radial-gradient(ellipse at 20% 0%,var(--petal),transparent 60%),radial-gradient(ellipse at 100% 100%,#fbe4ec,transparent 55%),var(--blush)}
+  #abm{position:absolute;inset:0;width:100%;height:100%;opacity:.9}
+  .hero .wrap{position:relative;padding:120px 28px 120px;pointer-events:none}
+  h1{font-weight:400;font-size:clamp(2.6rem,6vw,4.4rem);line-height:1.05;color:var(--plum);margin-bottom:24px;max-width:780px}
+  h1 em{font-style:italic;color:var(--berry)}
+  .lede{font-size:1.2rem;color:var(--ink);max-width:540px}
+  .caption{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--white)}
+  .caption p{font-size:.85rem;color:var(--muted);padding:12px 0}
+  .caption b{color:var(--plum)}
+  .key{display:inline-block;width:.6em;height:.6em;border-radius:50%;margin:0 .25em 0 .1em}
 
   /* sections */
-  section{padding:80px 0 0}
-  h2{font-weight:700;font-size:1.5rem;margin-bottom:22px}
-  p+p{margin-top:1em}
+  section{padding:96px 0}
+  h2{font-weight:400;font-size:2.2rem;color:var(--plum);margin-bottom:36px}
+  h3{font-weight:700;font-size:1.12rem;color:var(--plum);margin-bottom:8px}
 
-  dl.themes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 56px;max-width:900px}
-  dl.themes dt{font-weight:700;margin-bottom:4px}
-  dl.themes dd{color:var(--soft);font-size:.96rem}
+  .about{max-width:40em}
+  .about p{margin-bottom:16px;font-size:1.1rem}
 
-  ul.people{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:28px 32px}
-  .photo{width:96px;height:96px;border-radius:50%;background:var(--grid);margin-bottom:12px;display:grid;place-items:center;color:var(--pink);font-size:1.3rem;border:1px solid var(--grid-major)}
-  .people strong{display:block;font-weight:700}
-  .people span{color:var(--soft);font-size:.9rem;display:block;line-height:1.4}
+  .themes{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:28px}
+  .card p{color:var(--muted);font-size:.95rem}
 
-  ol.pubs{list-style:none;max-width:44em}
-  ol.pubs li{padding:16px 0;border-top:1px solid var(--grid-major)}
-  ol.pubs li:last-child{border-bottom:1px solid var(--grid-major)}
-  .pubs .who{color:var(--soft);font-size:.92rem}
-  .pubs .title{display:block}
-  .pubs em{font-style:italic}
+  .alt{background:var(--blush);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .people{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:36px 28px;list-style:none}
+  .person{text-align:center}
+  .avatar{width:130px;height:130px;border-radius:50%;margin:0 auto 16px;display:grid;place-items:center;font-size:1.8rem;color:var(--berry);background:var(--petal);object-fit:cover;box-shadow:0 0 0 6px #fff,0 0 0 7px var(--line)}
+  img.avatar{font-size:.8rem;display:block}
+  .person h3{font-size:1.08rem;margin-bottom:2px}
+  .person h3 a{color:inherit;text-decoration:none}
+  .person h3 a:hover{color:var(--berry)}
+  .person .role{color:var(--berry);font-family:var(--sans);font-size:.82rem;margin-bottom:6px}
+  .person .focus{color:var(--muted);font-size:.9rem;line-height:1.45}
 
-  ul.news{list-style:none;max-width:44em}
-  ul.news li{display:grid;grid-template-columns:8em 1fr;gap:20px;padding:10px 0}
-  ul.news time{color:var(--pink);font-family:var(--sans);font-size:.85rem;padding-top:.2em}
+  .pubs{list-style:none;max-width:50em}
+  .pubs li{display:grid;grid-template-columns:70px 1fr;gap:24px;padding:20px 0;border-bottom:1px dashed var(--line)}
+  .pubs .yr{font-family:var(--sans);color:var(--berry);font-size:.9rem;padding-top:4px}
+  .pubs .t{font-size:1.1rem;color:var(--plum)}
+  .pubs .m{color:var(--muted);font-size:.92rem}
+  .tag{display:inline-block;font-family:var(--sans);font-size:.7rem;background:var(--petal);color:var(--berry);border-radius:999px;padding:1px 10px;margin-left:8px;vertical-align:middle}
 
-  .contact{margin-top:80px;padding:44px;display:grid;grid-template-columns:1.4fr 1fr;gap:32px}
-  .contact h2{margin-bottom:10px}
+  .news{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .news time{font-family:var(--sans);font-size:.8rem;color:var(--berry);display:block;margin-bottom:6px}
+
+  .contact{background:var(--plum);color:#fbe4ec;border-radius:28px;padding:56px;display:grid;grid-template-columns:1.2fr 1fr;gap:40px;position:relative;overflow:hidden}
+  .contact h2{color:#fff;margin-bottom:12px}
+  .contact a{color:var(--petal)}
   .contact address{font-style:normal}
+  .contact .big{font-style:italic;font-size:7rem;position:absolute;right:36px;bottom:-40px;color:rgba(232,138,167,.18);pointer-events:none}
 
-  footer{padding:36px 0 48px;color:var(--soft);font-family:var(--sans);font-size:.8rem}
-
-  .todo{background:#fde8ef;color:var(--pink);font-family:var(--sans);font-size:.75em;padding:1px 6px;border-radius:3px;white-space:nowrap}
+  footer{padding:40px 0;color:var(--muted);font-family:var(--sans);font-size:.82rem;text-align:center}
+  .todo{font-family:var(--sans);font-size:.75em;background:var(--petal);color:var(--berry);padding:1px 7px;border-radius:4px}
 
   @media(max-width:820px){
-    body{font-size:17px}
-    .page{padding:0 18px}
-    .hero{grid-template-columns:1fr}
-    .hero-fig{border-left:0;border-top:1px solid var(--grid-major)}
-    .hero-text{padding:36px 24px}
-    dl.themes{grid-template-columns:1fr}
-    .contact{grid-template-columns:1fr;padding:28px}
-    ul.news li{grid-template-columns:1fr;gap:0}
+    nav ul{display:none;position:absolute;top:64px;left:0;right:0;flex-direction:column;gap:0;background:var(--white);border-bottom:1px solid var(--line)}
+    nav ul.open{display:flex} nav ul a{display:block;padding:14px 28px}
+    .burger{display:block}
+    .contact{grid-template-columns:1fr;padding:36px}
+    .themes,.news{grid-template-columns:1fr}
+    section{padding:64px 0}
   }
 </style>
 </head>
 <body>
-<div class="page">
 
-<header class="top">
-  <a class="name" href="#">MAP group</a>
-  <nav aria-label="Sections">
-    <a href="#research">Research</a>
-    <a href="#people">People</a>
-    <a href="#publications">Publications</a>
-    <a href="#news">News</a>
-    <a href="#contact">Contact</a>
-  </nav>
-</header>
-
-<figure>
-  <div class="hero sheet">
-    <div class="hero-text">
-      <h1>Modelling and Analytics for Policy</h1>
-      <p>We build mathematical, statistical and agent-based models of infectious disease, and use them to answer the questions public health decision-makers are asking.</p>
-    </div>
-    <div class="hero-fig">
-      <canvas id="abm" aria-label="Animated simulation of an epidemic spreading between moving dots"></canvas>
-      <canvas id="curve" aria-hidden="true"></canvas>
-    </div>
+<nav>
+  <div class="wrap">
+    <a href="#" class="logo">MAP group</a>
+    <button class="burger" aria-label="Menu" onclick="document.querySelector('nav ul').classList.toggle('open')">☰</button>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#research">Research</a></li>
+      <li><a href="#people">People</a></li>
+      <li><a href="#publications">Publications</a></li>
+      <li><a href="#news">News</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
   </div>
-  <figcaption><b>Figure 1.</b> A stochastic SIR model running in your browser. Each dot is a person:
-    <span class="key" style="background:#f3b6c9"></span>susceptible,
-    <span class="key" style="background:var(--pink)"></span>infected,
-    <span class="key" style="background:var(--rec)"></span>recovered. The curves below track each group over time. When the outbreak dies out, it starts again.</figcaption>
-</figure>
+</nav>
+
+<header class="hero">
+  <canvas id="abm" aria-label="Animated simulation of an epidemic spreading between moving dots"></canvas>
+  <div class="wrap">
+    <h1>Modelling and Analytics <em>for Policy</em></h1>
+    <p class="lede">Mathematical, statistical and agent-based models of infectious disease, built to answer the questions public health decision-makers are asking.</p>
+  </div>
+</header>
+<div class="caption">
+  <div class="wrap">
+    <p><b>Figure 1.</b> A stochastic SIR model running in your browser. Each dot is a person:
+      <span class="key" style="background:#f3c1d0"></span>susceptible,
+      <span class="key" style="background:#c2416c"></span>infected,
+      <span class="key" style="background:#9b7a8c"></span>recovered.</p>
+  </div>
+</div>
 
 <section id="about">
-  <div class="measure">
-    <p>The group is led by <a href="https://www.psi.ox.ac.uk/our-team/jasmina-panovska-griffiths">Associate Professor Jasmina Panovska-Griffiths</a> and works across the Pandemic Sciences Institute at the University of Oxford and the UK Health Security Agency. We are modellers, data scientists and DPhil students.</p>
-    <p>Our work ranges from planning for the next pandemic to real-time analysis during outbreaks, with a focus on making models useful to the people setting policy.</p>
+  <div class="wrap">
+    <h2>About the group</h2>
+    <div class="about">
+      <p>The group is led by <a href="https://www.psi.ox.ac.uk/our-team/jasmina-panovska-griffiths">Associate Professor Jasmina Panovska-Griffiths</a> and works across the Pandemic Sciences Institute at the University of Oxford and the UK Health Security Agency. We are modellers, data scientists and DPhil students.</p>
+      <p>We build compartmental models, agent-based simulations and machine-learning tools to support pandemic preparedness and real-time response during outbreaks, with a focus on making models useful to the people setting policy.</p>
+    </div>
   </div>
 </section>
 
-<section id="research">
-  <h2>Research</h2>
-  <dl class="themes">
-    <div><dt>Pandemic preparedness</dt><dd>Scenario modelling of vaccines, testing and other interventions, to help the UK plan for future pandemics.</dd></div>
-    <div><dt>Real-time outbreak analysis</dt><dd>Ensemble models and short-term forecasts that support decisions while an outbreak is under way.</dd></div>
-    <div><dt>Agent-based models</dt><dd>Simulating individuals and their contacts, including agents whose decisions are made by large language models.</dd></div>
-    <div><dt>Respiratory infections</dt><dd>Transmission and control of COVID-19, influenza, RSV and other respiratory viruses.</dd></div>
-    <div><dt>Health inequalities</dt><dd>How outcomes differ between groups of people, and which policies narrow the gap.</dd></div>
-    <div><dt>Methods</dt><dd>Statistical inference and machine learning for fitting and comparing epidemic models.</dd></div>
-  </dl>
+<section id="research" class="alt">
+  <div class="wrap">
+    <h2>Research</h2>
+    <div class="themes">
+      <div class="card"><h3>Pandemic preparedness</h3><p>Scenario modelling of vaccines, testing and other interventions, to help the UK plan for future pandemics.</p></div>
+      <div class="card"><h3>Real-time outbreak analysis</h3><p>Ensemble models and short-term forecasts that support decisions while an outbreak is under way.</p></div>
+      <div class="card"><h3>Agent-based models</h3><p>Simulating individuals and their contacts, including agents whose decisions are made by large language models.</p></div>
+      <div class="card"><h3>Respiratory infections</h3><p>Transmission and control of COVID-19, influenza, RSV and other respiratory viruses.</p></div>
+      <div class="card"><h3>Health inequalities</h3><p>How outcomes differ between groups of people, and which policies narrow the gap.</p></div>
+      <div class="card"><h3>Methods</h3><p>Statistical inference and machine learning for fitting and comparing epidemic models.</p></div>
+    </div>
+  </div>
 </section>
 
 <section id="people">
-  <h2>People</h2>
-  <ul class="people">
-    <li><div class="photo">JPG</div><strong>Jasmina Panovska-Griffiths</strong><span>Group lead, Associate Professor</span></li>
-    <li><div class="photo">AK</div><strong>Ava Keeling</strong><span>DPhil student, Healthcare Data Science CDT</span></li>
-    <li><div class="photo"></div><strong>Name Surname</strong><span><span class="todo">add role</span></span></li>
-    <li><div class="photo"></div><strong>Name Surname</strong><span><span class="todo">add role</span></span></li>
-  </ul>
+  <div class="wrap">
+    <h2>People</h2>
+    <ul class="people">
+      <li class="person">
+        <div class="avatar">JPG</div>
+        <h3><a href="https://www.psi.ox.ac.uk/our-team/jasmina-panovska-griffiths">Jasmina Panovska-Griffiths</a></h3>
+        <p class="role">Group lead, Associate Professor</p>
+        <p class="focus">Mathematical modelling for public health policy, across PSI and UKHSA.</p>
+      </li>
+      <li class="person">
+        <img class="avatar" src="https://www.demography.ox.ac.uk/sites/default/files/2025-11/ava_keeling.jpg" alt="Ava Keeling">
+        <h3><a href="https://www.demography.ox.ac.uk/people/ava-keeling">Ava Keeling</a></h3>
+        <p class="role">DPhil student</p>
+        <p class="focus">Combining large language models and big data with agent-based models to analyse healthcare policy and health disparities.</p>
+      </li>
+      <li class="person">
+        <div class="avatar"></div>
+        <h3>Name Surname</h3>
+        <p class="role"><span class="todo">add role</span></p>
+        <p class="focus"><span class="todo">add one-line focus</span></p>
+      </li>
+    </ul>
+  </div>
 </section>
 
-<section id="publications">
-  <h2>Selected publications</h2>
-  <ol class="pubs">
-    <li><span class="title">Enhanced testing can substantially improve defence against several types of respiratory virus pandemic.</span><span class="who">Petrie J. et al. (2024). Preprint.</span></li>
-    <li><span class="title">Digital measurement of SARS-CoV-2 transmission risk from 7 million contacts.</span><span class="who">Manley H. et al. (2024). <em>Epidemiology and Infection</em>.</span></li>
-    <li><span class="title"><span class="todo">add more papers</span></span></li>
-  </ol>
+<section id="publications" class="alt">
+  <div class="wrap">
+    <h2>Selected publications</h2>
+    <ul class="pubs">
+      <li><span class="yr">2024</span><div><div class="t">Enhanced testing can substantially improve defence against several types of respiratory virus pandemic <span class="tag">preprint</span></div><div class="m">Petrie J. et al.</div></div></li>
+      <li><span class="yr">2024</span><div><div class="t">Digital measurement of SARS-CoV-2 transmission risk from 7 million contacts</div><div class="m">Manley H. et al., <em>Epidemiology and Infection</em></div></div></li>
+      <li><span class="yr"></span><div><div class="t"><span class="todo">add more papers</span></div></div></li>
+    </ul>
+  </div>
 </section>
 
 <section id="news">
-  <h2>News</h2>
-  <ul class="news">
-    <li><time>February 2027</time><span>Group members are co-organising an agent-based modelling workshop at the Jesus College Digital Hub.</span></li>
-    <li><time>December 2026</time><span>The group has a new website.</span></li>
-  </ul>
+  <div class="wrap">
+    <h2>News</h2>
+    <div class="news">
+      <div class="card"><time>February 2027</time><h3>ABM workshop</h3><p>Group members are co-organising an agent-based modelling workshop at the Jesus College Digital Hub.</p></div>
+      <div class="card"><time>December 2026</time><h3>New website</h3><p>The group has a new home online.</p></div>
+      <div class="card"><time><span class="todo">date</span></time><h3><span class="todo">add news</span></h3><p>A paper, award, talk or new member.</p></div>
+    </div>
+  </div>
 </section>
 
-<div class="contact sheet" id="contact">
-  <div>
-    <h2>Contact</h2>
-    <p>If you'd like to collaborate, or you're thinking about a DPhil with the group, email us.</p>
+<section id="contact">
+  <div class="wrap">
+    <div class="contact">
+      <div>
+        <h2>Get in touch</h2>
+        <p>If you'd like to collaborate, or you're thinking about a DPhil with the group, email us.</p>
+      </div>
+      <address>
+        <strong>Email</strong><br><span class="todo">add group email</span><br><br>
+        <strong>Address</strong><br>Pandemic Sciences Institute<br>University of Oxford
+      </address>
+      <div class="big">∫</div>
+    </div>
   </div>
-  <address>
-    <a href="mailto:"><span class="todo">add email</span></a><br><br>
-    Pandemic Sciences Institute<br>
-    University of Oxford
-  </address>
-</div>
+</section>
 
-<footer>Modelling and Analytics for Policy group, University of Oxford, <span id="y"></span>.</footer>
-
-</div>
+<footer>
+  <div class="wrap">Modelling and Analytics for Policy group, University of Oxford, <span id="y"></span></div>
+</footer>
 
 <script>
 document.getElementById('y').textContent = new Date().getFullYear();
 
-/* Stochastic SIR agent-based model, with the epidemic curve drawn underneath */
+/* Stochastic SIR agent-based model in the hero background */
 (() => {
-  const c = document.getElementById('abm'), g = document.getElementById('curve');
-  const ctx = c.getContext('2d'), gtx = g.getContext('2d');
-  const COL = {S:'#f3b6c9', I:'#d93a72', R:'#b9a3ae'};
-  const N = 110, CONTACT = 13, P_INF = 0.07, T_REC = 300;
-  let W, H, GW, GH, agents, hist;
-
-  function size(cv, cx){
-    const r = window.devicePixelRatio || 1, w = cv.clientWidth, h = cv.clientHeight;
-    cv.width = w*r; cv.height = h*r; cx.setTransform(r,0,0,r,0,0); return [w,h];
+  const c = document.getElementById('abm'), ctx = c.getContext('2d');
+  const COL = {S:'#f3c1d0', I:'#c2416c', R:'#9b7a8c'};
+  const N = 140, RADIUS = 3.2, CONTACT = 14, P_INF = 0.06, T_REC = 360;
+  let W, H, agents = [];
+  function resize(){
+    const r = window.devicePixelRatio || 1;
+    W = c.clientWidth; H = c.clientHeight;
+    c.width = W*r; c.height = H*r; ctx.setTransform(r,0,0,r,0,0);
   }
-  function resize(){ [W,H] = size(c,ctx); [GW,GH] = size(g,gtx); }
   function seed(){
-    hist = [];
     agents = Array.from({length:N}, (_,i) => ({
       x: Math.random()*W, y: Math.random()*H,
-      vx: (Math.random()-.5)*.7, vy: (Math.random()-.5)*.7,
-      s: i < 2 ? 'I' : 'S', t: 0
+      vx: (Math.random()-.5)*.6, vy: (Math.random()-.5)*.6,
+      s: i < 3 ? 'I' : 'S', t: 0
     }));
   }
-  function drawCurve(){
-    gtx.clearRect(0,0,GW,GH);
-    const n = hist.length; if (n < 2) return;
-    const span = Math.max(n, 900), pad = 10;
-    for (const k of ['S','R','I']){
-      gtx.strokeStyle = COL[k]; gtx.lineWidth = k==='I' ? 2 : 1.5;
-      gtx.beginPath();
-      hist.forEach((h,i) => {
-        const x = pad + (i/span)*(GW-2*pad), y = GH - pad - (h[k]/N)*(GH-2*pad);
-        i ? gtx.lineTo(x,y) : gtx.moveTo(x,y);
-      });
-      gtx.stroke();
+  function draw(){
+    for (const a of agents){
+      ctx.fillStyle = COL[a.s];
+      ctx.beginPath(); ctx.arc(a.x,a.y,a.s==='I'?RADIUS+1:RADIUS,0,Math.PI*2); ctx.fill();
     }
   }
   function step(){
@@ -249,24 +257,21 @@ document.getElementById('y').textContent = new Date().getFullYear();
       if (a.s!=='I') continue;
       for (const b of agents){
         if (b.s!=='S') continue;
-        if (Math.hypot(a.x-b.x, a.y-b.y) < CONTACT && Math.random() < P_INF){ b.s='I'; b.t=0; }
+        const d = Math.hypot(a.x-b.x, a.y-b.y);
+        if (d < CONTACT*3){
+          ctx.strokeStyle = 'rgba(194,65,108,'+(0.18*(1-d/(CONTACT*3)))+')';
+          ctx.beginPath(); ctx.moveTo(a.x,a.y); ctx.lineTo(b.x,b.y); ctx.stroke();
+        }
+        if (d < CONTACT && Math.random() < P_INF){ b.s='I'; b.t=0; }
       }
     }
-    for (const a of agents){
-      ctx.fillStyle = COL[a.s];
-      ctx.beginPath(); ctx.arc(a.x,a.y,a.s==='I'?4:3,0,Math.PI*2); ctx.fill();
-    }
-    const counts = {S:0,I:0,R:0}; agents.forEach(a => counts[a.s]++);
-    hist.push(counts); drawCurve();
-    if (!counts.I) setTimeout(() => { seed(); requestAnimationFrame(step); }, 1500);
-    else requestAnimationFrame(step);
+    draw();
+    if (!agents.some(a=>a.s==='I')) seed();
+    requestAnimationFrame(step);
   }
   addEventListener('resize', resize);
   resize(); seed();
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches){
-    for (const a of agents) a.s = Math.random() < .3 ? 'I' : Math.random() < .5 ? 'R' : 'S';
-    for (const a of agents){ ctx.fillStyle = COL[a.s]; ctx.beginPath(); ctx.arc(a.x,a.y,3,0,Math.PI*2); ctx.fill(); }
-  } else step();
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) draw(); else step();
 })();
 </script>
 </body>
